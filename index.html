@@ -116,7 +116,7 @@ body.hasfix #view{padding-bottom:120px}
 .projs figure{flex:0 0 72%;scroll-snap-align:center;margin:0}
 .projs img{width:100%;border-radius:12px;border:1px solid var(--line)}
 .projs figcaption{font-size:12.5px;color:var(--muted);margin-top:5px;text-align:center}
-.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 6px}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 26px}
 .passos div{display:flex;flex-direction:column;align-items:center;gap:6px}
 .passos img{width:100%;border-radius:14px;border:2px solid #22d3ee44;box-shadow:0 12px 30px -14px #000}
 .passos b{font-size:12.5px;line-height:1.3}
@@ -253,7 +253,7 @@ function unmd(el){ var o=""; (function w(n){ [].forEach.call(n.childNodes,functi
 
 /* ---------- telas ---------- */
 var MODELS = [
-  { k: "residencial", t: "Quadro residencial", d: "Geral, DPS, DR e circuitos", img: "/img/quadro-res.webp", pos: "center 42%" },
+  { k: "residencial", t: "Quadro residencial", d: "Geral, DPS, DR e circuitos", img: "/img/quadro-res2.webp", pos: "center 42%" },
   { k: "industrial", t: "Industrial", d: "Motores, contatores e CLP", img: "/img/industrial.webp", pos: "center 38%" },
   { k: "motor", t: "Motor / comandos", d: "Contator, térmico e botoeiras", img: "/img/motor.webp" },
   { k: "solar", t: "Energia solar", d: "Placa, inversor e proteção", img: "/img/solar.webp" },
@@ -287,7 +287,7 @@ var SCREENS = [
       '<h2>Cliente não compra o que <span class="hl">não entende</span>.</h2>' +
       '<p>Quando ele só recebe um valor por mensagem, compara com o mais barato. Quando ele <b>vê o quadro dele pronto</b>, com cada circuito, ele entende o valor e aprova.</p>' +
       '<div class="cmp"><div class="bad"><small>❌ Como ele recebe hoje</small><div class="wa" data-noedit><span>Boa tarde! Quadro 24 disjuntores + DR + DPS, mão de obra e material: R$ 1.850,00</span><em>Vou ver e te falo 👍</em></div></div>' +
-      '<div class="good"><small>✅ Com o Quadro Pro</small><img src="/img/quadro-res.webp" alt=""></div></div>' +
+      '<div class="good"><small>✅ Com o Quadro Pro</small><img src="/img/quadro-res2.webp" alt=""></div></div>' +
       '<button class="btn" data-next>Quero apresentar assim ›</button>'; } },
   { name: "fecharia", html: function(){ return '' +
       '<div class="q">Se o cliente visse o quadro pronto <span class="hl">antes</span> do serviço, você acha que fecharia mais?</div>' +
@@ -325,7 +325,7 @@ var SCREENS = [
       '<h2>Assim que o cliente <span class="hl">recebe</span> 👇</h2>' +
       '<p class="sub">Um projeto completo no WhatsApp dele, com a sua marca.</p>' +
       '<div class="feat">' +
-        '<div class="fi"><b><i>🔩</i>Projetos com peças reais</b><p>Disjuntores, DR, DPS, contatores e barramentos como são de verdade, com os cabos organizados.</p><div class="projs" data-noedit><figure><img src="/img/quadro-res.webp" alt="" loading="lazy"><figcaption>Casa · bifásico</figcaption></figure><figure><img src="/img/industrial.webp" alt="" loading="lazy"><figcaption>Industrial · motores</figcaption></figure><figure><img src="/img/carro-quadro.webp" alt="" loading="lazy"><figcaption>Carro elétrico</figcaption></figure></div></div>' +
+        '<div class="fi"><b><i>🔩</i>Projetos com peças reais</b><p>Disjuntores, DR, DPS, contatores e barramentos como são de verdade, com os cabos organizados.</p><div class="projs" data-noedit><figure><img src="/img/quadro-res2.webp" alt="" loading="lazy"><figcaption>Casa · bifásico</figcaption></figure><figure><img src="/img/industrial.webp" alt="" loading="lazy"><figcaption>Industrial · motores</figcaption></figure><figure><img src="/img/carro-quadro.webp" alt="" loading="lazy"><figcaption>Carro elétrico</figcaption></figure></div></div>' +
         '<div class="fi"><b><i>📋</i>O que cada disjuntor liga</b><p>Relatório com a função de cada disjuntor, o cabo e a fase. O cliente entende o que está pagando.</p><img src="/img/pdf-funcao.webp" alt="" loading="lazy"></div>' +
         '<div class="fi"><b><i>🧭</i>Diagrama do quadro</b><p>Do padrão de entrada até cada circuito, dimensionado pela NBR 5410.</p><img src="/img/pdf-diagrama.webp" alt="" loading="lazy"></div>' +
       '</div>' +
@@ -368,7 +368,7 @@ var SCREENS = [
     } },
   { name: "provas", html: function(){ return '' +
       '<h2>Olha o que fazem os eletricistas que utilizam o <span class="hl">Quadro Pro</span> 👇</h2>' +
-      '<div class="provas2"><img src="/img/quadro-res.webp" alt="" loading="lazy"><img src="/img/carro-quadro.webp" alt="" loading="lazy"></div>' +
+      '<div class="provas2"><img src="/img/quadro-res2.webp" alt="" loading="lazy"><img src="/img/carro-quadro.webp" alt="" loading="lazy"></div>' +
       '<div data-fix><button class="btn pulse" data-next>Acessar o Quadro Pro ›</button></div>'; } },
   { name: "oferta2", html: function(){
       var cta = '<button class="btn pulse" data-buy>QUERO MEU QUADRO PRO</button>';
