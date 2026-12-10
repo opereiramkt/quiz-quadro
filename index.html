@@ -67,7 +67,7 @@ p,.sub{font-size:16px;line-height:1.5;color:#c9d3ea}
 .opt,.checks li,details,.tst,.stack li,.guar{text-align:left}
 .tag{margin:0 auto}
 .capa-img{border-radius:20px;overflow:hidden;border:1px solid #22d3ee33;margin:10px 0 4px;box-shadow:0 24px 60px -24px #000}
-.capa-img img{width:100%;aspect-ratio:1/1;max-height:min(48vh,420px);object-fit:cover;object-position:center 45%}
+.capa-img img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover}
 .models{grid-template-columns:1fr 1fr}.models .model:last-child:nth-child(odd){grid-column:span 2}
 .models .model:last-child:nth-child(odd) img{height:150px}
 .feat{display:grid;gap:14px;margin:16px 0 4px;text-align:left}
@@ -125,6 +125,10 @@ body.hasfix #view{padding-bottom:120px}
 .simples{display:grid;gap:8px;margin-top:10px;text-align:left}
 .simples div{display:flex;gap:10px;align-items:center;background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-size:14.5px}
 .simples i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--y);color:#1a1405;font-weight:900;display:grid;place-items:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.duo div{background:#ffc40012;border:1px solid #ffc40055;border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.duo span{font-size:28px}.duo b{font-family:Sora,sans-serif;font-size:16px;line-height:1.25;color:#fff}.duo b em{font-style:normal;color:var(--y)}
+.crs .ph{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;max-height:320px;border:2px dashed #ffffff22;border-radius:16px;background:#0b1220;display:grid;place-items:center;font-size:34px;opacity:.6}
 .edhint{border:2px dashed #22d3ee88;border-radius:16px;padding:14px;color:var(--c);font-weight:700;font-size:14px;margin-top:12px}
 .ed-list{display:grid;gap:10px;max-height:56vh;overflow:auto}
 .ed-item{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;background:#070b14}
@@ -261,7 +265,7 @@ function stars(n){ n = Math.max(1, Math.min(5, parseInt(n, 10) || 5)); return "�
 var SCREENS = [
   { name: "inicio", html: function(){ return '' +
       '<h1>Mostre o quadro <span class="hl">pronto</span> antes do serviço e feche mais orçamentos</h1>' +
-      '<div class="capa-img"><img src="/img/capa-jc.webp" alt="Quadro Pro no celular e no notebook" fetchpriority="high"></div>' +
+      '<div class="capa-img"><img src="/img/capa-jc2.webp" alt="Quadro Pro no celular e no notebook" fetchpriority="high"></div>' +
       '<p class="sub2">Monte o quadro elétrico do cliente em <span class="big2">2 minutos</span>, direto no celular. Só arrastar os disjuntores.</p>' +
       '<button class="btn" data-next>Quero testar o Quadro Pro ›</button>'; } },
   { name: "tempo", html: function(){ return '' +
@@ -322,7 +326,7 @@ var SCREENS = [
         '<div class="fi"><b><i>📋</i>O que cada disjuntor liga</b><p>Relatório com a função de cada disjuntor, o cabo e a fase. O cliente entende o que está pagando.</p><img src="/img/pdf-funcao.webp" alt="" loading="lazy"></div>' +
         '<div class="fi"><b><i>🧭</i>Diagrama do quadro</b><p>Do padrão de entrada até cada circuito, dimensionado pela NBR 5410.</p><img src="/img/pdf-diagrama.webp" alt="" loading="lazy"></div>' +
       '</div>' +
-      '<div class="stat"><b>2 min</b><span>Pronto em uns 2 minutos, <b>direto no seu celular</b>. Sem precisar entender de computador.</span></div>' +
+      '<div class="duo" data-noedit><div><span>⏱️</span><b>Pronto em <em>2 minutos</em></b></div><div><span>📱</span><b>Sem precisar de <em>computador</em></b></div></div>' +
       '<div data-fix><button class="btn" data-next>Quero fazer isso no meu celular ›</button></div>'; } },
   { name: "loading", html: function(){ return '' +
       '<div class="ld" data-noedit><div class="ring" id="ring"><b id="pct">0%</b></div>' +
@@ -339,7 +343,7 @@ var SCREENS = [
     } },
   { name: "vsl", html: function(){ return '' +
       '<span class="tag">▶ Assista 30 segundos</span>' +
-      '<h2>Veja o Quadro Pro montando um quadro <span class="hl">na prática</span></h2>' +
+      '<h2>Assista o vídeo prático para <span class="hl">liberar o acesso</span> ao aplicativo Quadro Pro</h2>' +
       '<div id="vslbox" data-noedit></div>' +
       '<div id="vsl-cta" style="display:none"><button class="btn pulse" data-next>Quero o Quadro Pro ›</button></div>'; },
     after: function(){
@@ -367,7 +371,7 @@ var SCREENS = [
       var prov = (provas.length ? '<div class="crs" id="crs" data-noedit>' + provas.map(function(u){ return '<img src="' + esc(u) + '" alt="" loading="lazy">'; }).join("") + '</div>' +
           (provas.length > 1 ? '<div class="dots" id="dots" data-noedit>' + provas.map(function(_, i){ return '<i' + (i ? "" : ' class="on"') + '></i>'; }).join("") + '</div><p class="hint" data-noedit>👉 Arraste para o lado para ver mais</p>' : "") : "") +
         depos.map(function(d){ return '<div class="tst" data-noedit>' + (d.foto ? '<img src="' + esc(d.foto) + '" alt="" loading="lazy">' : "") + '<div><b>' + esc(d.nome || "") + '</b>' + (d.ocup ? '<small>' + esc(d.ocup) + '</small>' : "") + '<div class="st">' + stars(d.estrelas) + '</div><p>' + esc(d.texto || "") + '</p></div></div>'; }).join("");
-      if(!prov && EDIT) prov = '<div class="edhint" data-noedit>Nenhuma prova ainda. Use os botões “🖼️ Provas (carrossel)” e “💬 Depoimentos” no fim desta tela.</div>';
+      if(!provas.length) prov = '<div class="crs" id="crs" data-noedit><div class="ph">📷</div><div class="ph">📷</div><div class="ph">📷</div></div><div class="dots" id="dots" data-noedit><i class="on"></i><i></i><i></i></div>' + (EDIT ? '<div class="edhint" data-noedit>Espaço das provas. Use os botões “🖼️ Provas” e “💬 Depoimentos” no fim desta tela.</div>' : "") + prov;
       return '' +
       '<div class="timer" data-noedit>⏰ Seu desconto de ' + esc(C.DISCOUNT) + ' expira em <b class="tm">15:00</b></div>' +
       '<div class="unlock" data-noedit>🎉 Parabéns! Por ter respondido, você desbloqueou<big>' + esc(C.DISCOUNT) + ' de desconto</big></div>' +
@@ -390,8 +394,9 @@ var SCREENS = [
         '<div class="uniq">✅ Pagamento único · acesso vitalício<br>Não é mensalidade</div>' + cta +
         '<div class="safe" data-noedit><span>🔒 Compra segura</span><span>⚡ Acesso imediato</span><span>📱 Pix ou cartão</span></div>' +
       '</div>' +
-      (prov ? '<div class="sec-t">O que dizem os eletricistas que utilizam o Quadro Pro</div>' + prov : "") +
-      '<div class="tbox"><b>⏳ Seu desconto de ' + esc(C.DISCOUNT) + ' expira em</b><div class="big tm" data-noedit>15:00</div><p>Depois disso o Quadro Pro volta para o valor cheio de R$ ' + esc(C.PRICE_FROM) + '.</p>' + cta + '</div>' +
+      '<div class="sec-t">Olha o resultado 👇<br>O que dizem os eletricistas que utilizam o Quadro Pro</div>' + prov +
+      '<div class="tbox"><b>⏳ Seu desconto de ' + esc(C.DISCOUNT) + ' expira em</b><div class="big tm" data-noedit>15:00</div><p>Depois disso, o aplicativo Quadro Pro volta para o valor cheio de <b style="color:#ff5a6a">R$ ' + esc(C.PRICE_FROM) + '</b>.</p>' +
+        '<div class="tot" data-noedit style="margin-top:12px;color:var(--muted)">De <s style="color:#ff5a6a;font-weight:800">R$ ' + esc(C.PRICE_FROM) + '</s> por</div><div class="price" data-noedit><small>R$</small> ' + esc(C.PRICE) + '</div>' + cta + '</div>' +
       '<div class="sec-t">Perguntas frequentes</div>' +
       faq("É difícil de usar?", "Não. Se você sabe usar o WhatsApp, você sabe usar o Quadro Pro. Você escolhe um modelo pronto, arrasta os disjuntores com o dedo e o app liga os cabos sozinho. E tem tutoriais em vídeo dentro do app.") +
       faq("Funciona no celular?", "Sim. Abre no navegador do celular e dá pra instalar como aplicativo. Também funciona no computador.") +
