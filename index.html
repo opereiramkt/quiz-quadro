@@ -20,7 +20,7 @@ var QUIZ_CONFIG = {
   DISCOUNT: "80%",
   CHECKOUT_URL: "",              // link do checkout (Wiapy). Também dá para colocar no painel: editor → Oferta → "Link do checkout"
   OFFER_TIMER_MINUTES: 15,
-  VSL_BUTTON_DELAY_SECONDS: 50,  // botão aparece abaixo da mini VSL depois de X segundos
+  VSL_BUTTON_DELAY_SECONDS: 0,   // botão aparece abaixo da mini VSL depois de X segundos
   VSL_EMBED: 'https://scripts.converteai.net/99338ddf-e977-4a54-adc1-4937797bfbaf/players/6b1b15445441af2cf14b7b5a/v4/player.js', // mini VSL padrão (vturb)
   SOCIAL_PROOF: "+4.000 eletricistas",
   FIRE_INITIATE_CHECKOUT: true,  // mude para false se o checkout já disparar o IC no mesmo Pixel
@@ -130,6 +130,7 @@ body.hasfix #view{padding-bottom:120px}
 .duo div{background:#ffc40012;border:1px solid #ffc40055;border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .duo span{font-size:28px}.duo b{font-family:Sora,sans-serif;font-size:16px;line-height:1.25;color:#fff}.duo b em{font-style:normal;color:var(--y)}
 .crs .ph{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;max-height:320px;border:2px dashed #ffffff22;border-radius:16px;background:#0b1220;display:grid;place-items:center;font-size:34px;opacity:.6}
+.vsl-hint{margin:14px 0 0;font-weight:800;font-size:16px;color:var(--y)}
 .edhint{border:2px dashed #22d3ee88;border-radius:16px;padding:14px;color:var(--c);font-weight:700;font-size:14px;margin-top:12px}
 .ed-list{display:grid;gap:10px;max-height:56vh;overflow:auto}
 .ed-item{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;background:#070b14}
@@ -346,7 +347,8 @@ var SCREENS = [
       '<span class="tag">▶ Assista 30 segundos</span>' +
       '<h2>Assista o vídeo prático para <span class="hl">liberar o acesso</span> ao aplicativo Quadro Pro</h2>' +
       '<div id="vslbox" data-noedit></div>' +
-      '<div id="vsl-cta" style="display:none"><button class="btn pulse" data-next>Quero o Quadro Pro ›</button></div>'; },
+      '<p class="vsl-hint">Após assistir o vídeo, aperte o botão abaixo 👇</p>' +
+      '<div data-fix><button class="btn pulse" data-next>Quero o Quadro Pro ›</button></div>'; },
     after: function(){
       fbq("track", "ViewContent");
       var box = document.getElementById("vslbox"), code = OV["vsl#player"] || C.VSL_EMBED || "";
@@ -360,12 +362,13 @@ var SCREENS = [
         box.innerHTML = '<div class="vsl"><video src="' + esc(src) + '" poster="/vid/poster.jpg" playsinline muted autoplay loop preload="auto"></video></div>';
       }
       var d = parseInt(OV["vsl#delay"] || C.VSL_BUTTON_DELAY_SECONDS, 10) || 0;
-      setTimeout(function(){ var c = document.getElementById("vsl-cta"); if(c) c.style.display = ""; }, EDIT ? 0 : d * 1000);
+      var fx = document.querySelector("#fixed .fixcta");
+      if(fx && d > 0 && !EDIT){ fx.style.display = "none"; setTimeout(function(){ fx.style.display = ""; }, d * 1000); }
     } },
   { name: "provas", html: function(){ return '' +
       '<h2>Olha o que fazem os eletricistas que utilizam o <span class="hl">Quadro Pro</span> 👇</h2>' +
       '<div class="provas2"><img src="/img/quadro-res.webp" alt="" loading="lazy"><img src="/img/carro-quadro.webp" alt="" loading="lazy"></div>' +
-      '<button class="btn pulse" data-next>Acessar o Quadro Pro ›</button>'; } },
+      '<div data-fix><button class="btn pulse" data-next>Acessar o Quadro Pro ›</button></div>'; } },
   { name: "oferta2", html: function(){
       var cta = '<button class="btn pulse" data-buy>QUERO MEU QUADRO PRO</button>';
       var provas = jsonOV("oferta#provas", []), depos = jsonOV("oferta#depos", []);
