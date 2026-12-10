@@ -131,6 +131,7 @@ body.hasfix #view{padding-bottom:120px}
 .duo span{font-size:28px}.duo b{font-family:Sora,sans-serif;font-size:16px;line-height:1.25;color:#fff}.duo b em{font-style:normal;color:var(--y)}
 .crs .ph{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;max-height:320px;border:2px dashed #ffffff22;border-radius:16px;background:#0b1220;display:grid;place-items:center;font-size:34px;opacity:.6}
 .vsl-hint{margin:14px 0 0;font-weight:800;font-size:16px;color:var(--y)}
+.seguro{display:block;margin:12px auto 0;max-width:300px;width:100%;opacity:.95}
 .edhint{border:2px dashed #22d3ee88;border-radius:16px;padding:14px;color:var(--c);font-weight:700;font-size:14px;margin-top:12px}
 .ed-list{display:grid;gap:10px;max-height:56vh;overflow:auto}
 .ed-item{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;background:#070b14}
@@ -242,7 +243,7 @@ function track(type, idx, name, answer){
   fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body: data, keepalive: true }).catch(function(){});
 }
 function fbq(){ if(window.fbq && !DEBUG && !EDIT) try { window.fbq.apply(null, arguments); } catch(e){} log("fbq " + [].slice.call(arguments).join(" ")); }
-function log(t){ if(!DEBUG) return; var d = document.getElementById("dbg"); if(!d){ d = document.createElement("div"); d.id = "dbg"; document.body.appendChild(d); } d.innerHTML += t + "<br>"; d.scrollTop = 1e9; }
+function log(t){ if(DEBUG) try { console.log("[quiz]", t); } catch(e){} }
 
 /* ---------- textos ---------- */
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -397,7 +398,8 @@ var SCREENS = [
         '<div class="price" data-noedit><small>R$</small> ' + esc(C.PRICE) + '</div>' +
         '<div class="uniq">✅ Pagamento único · acesso vitalício<br>Não é mensalidade</div>' + cta +
         '<div class="safe" data-noedit><span>🔒 Compra segura</span><span>⚡ Acesso imediato</span><span>📱 Pix ou cartão</span></div>' +
-      '</div>' +
+      '<img class="seguro" src="https://media.inlead.cloud/uploads/13803/2025-02-07/lg-p15vs-lg-ngsto-photo-2024-11-04-16-45-48jpg.webp" alt="Compra 100% segura" loading="lazy">' +
+        '</div>' +
       '<div class="sec-t">Olha o resultado 👇<br>O que dizem os eletricistas que utilizam o Quadro Pro</div>' + prov +
       '<div class="tbox"><b>⏳ Seu desconto de ' + esc(C.DISCOUNT) + ' expira em</b><div class="big tm" data-noedit>15:00</div><p>Depois disso, o aplicativo Quadro Pro volta para o valor cheio de <b style="color:#ff5a6a">R$ ' + esc(C.PRICE_FROM) + '</b>.</p>' +
         '<div class="tot" data-noedit style="margin-top:12px;color:var(--muted)">De <s style="color:#ff5a6a;font-weight:800">R$ ' + esc(C.PRICE_FROM) + '</s> por</div><div class="price" data-noedit><small>R$</small> ' + esc(C.PRICE) + '</div>' + cta + '</div>' +
@@ -409,8 +411,8 @@ var SCREENS = [
       faq("Como recebo o acesso?", "Na hora, no seu e-mail e no WhatsApp, logo depois da confirmação do pagamento.") +
       faq("E se eu não gostar?", "Você tem 15 dias de garantia. É só mandar uma mensagem e devolvemos 100% do valor.") +
       faq("É seguro?", "Sim. O pagamento é feito numa plataforma segura e seus dados ficam protegidos.") +
-      '<div class="pbox" style="margin-top:22px"><div class="lbl" data-noedit>ÚLTIMA CHANCE · ' + esc(C.DISCOUNT) + ' OFF</div><div class="tot" data-noedit>De <s>R$ ' + esc(C.PRICE_FROM) + '</s> por</div><div class="price" data-noedit><small>R$</small> ' + esc(C.PRICE) + '</div>' + cta + '</div>' +
-      '<div class="foot">Quadro Pro do Eletricista · JC<br>Este site não é afiliado ao Facebook nem à Meta.</div>'; },
+      '<div class="pbox" style="margin-top:22px"><div class="lbl" data-noedit>ÚLTIMA CHANCE · ' + esc(C.DISCOUNT) + ' OFF</div><div class="tot" data-noedit>De <s>R$ ' + esc(C.PRICE_FROM) + '</s> por</div><div class="price" data-noedit><small>R$</small> ' + esc(C.PRICE) + '</div>' + cta + '<img class="seguro" src="https://media.inlead.cloud/uploads/13803/2025-02-07/lg-p15vs-lg-ngsto-photo-2024-11-04-16-45-48jpg.webp" alt="Compra 100% segura" loading="lazy"></div>' +
+      ''; },
     after: function(){
       fbq("trackCustom", "ViewOffer");
       var end = Date.now() + (parseInt(OV["oferta#timer"] || C.OFFER_TIMER_MINUTES, 10) || 15) * 60000;
