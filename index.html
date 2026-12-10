@@ -348,7 +348,7 @@ var SCREENS = [
       '<h2>Assista o vídeo prático para <span class="hl">liberar o acesso</span> ao aplicativo Quadro Pro</h2>' +
       '<div id="vslbox" data-noedit></div>' +
       '<p class="vsl-hint">Após assistir o vídeo, aperte o botão abaixo 👇</p>' +
-      '<div data-fix><button class="btn pulse" data-next>Quero o Quadro Pro ›</button></div>'; },
+      '<div id="vsl-cta"><button class="btn pulse" data-next>Quero o Quadro Pro ›</button></div>'; },
     after: function(){
       fbq("track", "ViewContent");
       var box = document.getElementById("vslbox"), code = OV["vsl#player"] || C.VSL_EMBED || "";
@@ -362,7 +362,7 @@ var SCREENS = [
         box.innerHTML = '<div class="vsl"><video src="' + esc(src) + '" poster="/vid/poster.jpg" playsinline muted autoplay loop preload="auto"></video></div>';
       }
       var d = parseInt(OV["vsl#delay"] || C.VSL_BUTTON_DELAY_SECONDS, 10) || 0;
-      var fx = document.querySelector("#fixed .fixcta");
+      var fx = document.getElementById("vsl-cta");
       if(fx && d > 0 && !EDIT){ fx.style.display = "none"; setTimeout(function(){ fx.style.display = ""; }, d * 1000); }
     } },
   { name: "provas", html: function(){ return '' +
