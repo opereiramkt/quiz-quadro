@@ -134,6 +134,13 @@ body.hasfix #view{padding-bottom:120px}
 .seguro{display:block;margin:12px auto 0;max-width:300px;width:100%;opacity:.95}
 .edbtns{display:grid;gap:8px}.edbtns button{min-height:50px;border-radius:12px;background:#22d3ee;color:#04141a;font-weight:800;font-size:15px}
 .pickbtn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#22d3ee;color:#04141a;font-weight:800;font-size:15px;cursor:pointer}
+.uniq2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.uniq2 div{background:#25d36614;border:1.5px solid #25d36677;border-radius:14px;padding:10px 6px}
+.uniq2 b{display:block;font-family:Sora,sans-serif;font-size:14.5px;color:#fff;letter-spacing:.01em}
+.uniq2 small{display:block;font-size:12.5px;color:#b9c5dd;margin-top:2px}
+.uniq3{margin-top:6px;font-size:15px;color:#dbe4f7}.uniq3 b{color:var(--g)}
+.wa-acc{display:flex;gap:10px;align-items:center;text-align:left;background:#25d3661a;border:1.5px solid #25d366;border-radius:14px;padding:11px 12px;margin:10px 0 2px}
+.wa-acc span{font-size:28px}.wa-acc b{display:block;font-size:15px;color:#fff;line-height:1.3}.wa-acc small{display:block;font-size:12.5px;color:#b9c5dd;margin-top:2px}
 .edhint{border:2px dashed #22d3ee88;border-radius:16px;padding:14px;color:var(--c);font-weight:700;font-size:14px;margin-top:12px}
 .ed-list{display:grid;gap:10px;max-height:56vh;overflow:auto}
 .ed-item{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;background:#070b14}
@@ -395,11 +402,12 @@ var SCREENS = [
       '<div class="sec-t">Simples assim 👇</div>' +
       '<div class="simples" data-noedit><div><i>1</i>Escolha um modelo pronto (já calculado pela NBR 5410)</div><div><i>2</i>Arraste os disjuntores com o dedo e diga o que cada um liga</div><div><i>3</i>Toque em Enviar ao cliente e mande o PDF no WhatsApp</div></div>' +
       '<div class="tuto"><span>🎥</span><span>Ficou com dúvida? Tem <b>tutoriais em vídeo dentro do app</b> e o Grupo VIP pra te ajudar.</span></div>' +
-      '<div class="guar"><div class="seal" data-noedit>15 DIAS<br>DE<br>GARANTIA</div><div><b>Garantia de 15 dias</b><p>Use, teste e monte seus quadros. Se não gostar, devolvemos 100% do seu dinheiro. Sem burocracia.</p></div></div>' +
+      '<div class="guar"><div class="seal" data-noedit>15 DIAS<br>DE<br>GARANTIA</div><div><b>Garantia de 15 dias</b><p>Por lei seriam 7 dias, mas confiamos tanto no Quadro Pro que <b>aumentamos para 15 dias</b>. Use, teste e monte seus quadros. Se não gostar, devolvemos 100% do seu dinheiro.</p></div></div>' +
       '<div class="pbox"><div class="tot" data-noedit>Valor total: <s>R$ ' + esc(C.PRICE_FROM) + '</s></div>' +
         '<div class="lbl" data-noedit>HOJE, COM ' + esc(C.DISCOUNT) + ' OFF:</div>' +
         '<div class="price" data-noedit><small>R$</small> ' + esc(C.PRICE) + '</div>' +
-        '<div class="uniq">✅ Pagamento único · acesso vitalício<br>Não é mensalidade</div>' + cta +
+        '<div class="uniq2" data-noedit><div><b>✅ PAGAMENTO ÚNICO</b><small>Paga uma vez e usa pra sempre</small></div><div><b>🚫 NÃO É MENSALIDADE</b><small>Sem cobrança todo mês</small></div></div>' +
+        '<div class="wa-acc" data-noedit><span>📲</span><div><b>Você recebe o acesso direto no seu WhatsApp</b><small>Logo após o pagamento, o link do app chega no seu WhatsApp e no seu e-mail.</small></div></div>' + cta +
         '<div class="safe" data-noedit><span>🔒 Compra segura</span><span>⚡ Acesso imediato</span><span>📱 Pix ou cartão</span></div>' +
         '</div>' +
       '<div class="sec-t">Olha o resultado 👇<br>O que dizem os eletricistas que utilizam o Quadro Pro</div>' + prov +
@@ -410,10 +418,10 @@ var SCREENS = [
       faq("Funciona no celular?", "Sim. Abre no navegador do celular e dá pra instalar como aplicativo. Também funciona no computador.") +
       faq("Preciso saber Canva ou AutoCAD?", "Não. Você escolhe um modelo pronto ou arrasta as peças, e o app liga os cabos sozinho.") +
       faq("É mensalidade?", "Não. Você paga uma vez só e usa pra sempre.") +
-      faq("Como recebo o acesso?", "Na hora, no seu e-mail e no WhatsApp, logo depois da confirmação do pagamento.") +
-      faq("E se eu não gostar?", "Você tem 15 dias de garantia. É só mandar uma mensagem e devolvemos 100% do valor.") +
+      faq("Como recebo o acesso?", "Direto no seu WhatsApp (e também no seu e-mail), logo depois da confirmação do pagamento. Pagando no Pix, chega na hora.") +
+      faq("Tem garantia?", "Tem sim. Por lei, a garantia seria de 7 dias, mas nós confiamos tanto no Quadro Pro que aumentamos a sua garantia para 15 dias. Então você tem 15 dias para testar o app à vontade. Se não gostar, é só pedir e devolvemos 100% do seu dinheiro.") +
       faq("É seguro?", "Sim. O pagamento é feito numa plataforma segura e seus dados ficam protegidos.") +
-      '<div class="pbox" style="margin-top:22px"><div class="lbl" data-noedit>ÚLTIMA CHANCE · ' + esc(C.DISCOUNT) + ' OFF</div><div class="tot" data-noedit>De <s>R$ ' + esc(C.PRICE_FROM) + '</s> por</div><div class="price" data-noedit><small>R$</small> ' + esc(C.PRICE) + '</div>' + cta + '<img class="seguro" src="https://media.inlead.cloud/uploads/13803/2025-02-07/lg-p15vs-lg-ngsto-photo-2024-11-04-16-45-48jpg.webp" alt="Compra 100% segura" loading="lazy"></div>' +
+      '<div class="pbox" style="margin-top:22px"><div class="lbl" data-noedit>ÚLTIMA CHANCE · ' + esc(C.DISCOUNT) + ' OFF</div><div class="tot" data-noedit>De <s>R$ ' + esc(C.PRICE_FROM) + '</s> por</div><div class="price" data-noedit><small>R$</small> ' + esc(C.PRICE) + '</div><div class="uniq3" data-noedit>Pagamento único · <b>não é mensalidade</b></div><div class="wa-acc" data-noedit><span>📲</span><div><b>Você recebe o acesso direto no seu WhatsApp</b><small>Logo após o pagamento, o link do app chega no seu WhatsApp e no seu e-mail.</small></div></div>' + cta + '<img class="seguro" src="https://media.inlead.cloud/uploads/13803/2025-02-07/lg-p15vs-lg-ngsto-photo-2024-11-04-16-45-48jpg.webp" alt="Compra 100% segura" loading="lazy"></div>' +
       ''; },
     after: function(){
       fbq("trackCustom", "ViewOffer");
