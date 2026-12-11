@@ -18,7 +18,7 @@ var QUIZ_CONFIG = {
   PRICE: "47,90",
   PRICE_FROM: "239,90",          // soma do app + bônus (ancoragem)
   DISCOUNT: "80%",
-  CHECKOUT_URL: "https://pay.wiapy.com/6b1b798c6e0c47f0e8e8bc4f",              // link do checkout (Wiapy). Também dá para colocar no painel: editor → Oferta → "Link do checkout"
+  CHECKOUT_URL: "https://checkout.payt.com.br/b5a04a4072fae06814c449e50f2c8516", // link do checkout (PAYT; = payt.site/ZyC1lb7). Também dá para colocar no painel: editor → Oferta → "Link do checkout"
   OFFER_TIMER_MINUTES: 15,
   VSL_BUTTON_DELAY_SECONDS: 0,   // botão aparece abaixo da mini VSL depois de X segundos
   VSL_EMBED: 'https://scripts.converteai.net/99338ddf-e977-4a54-adc1-4937797bfbaf/players/6b1b15445441af2cf14b7b5a/v4/player.js', // mini VSL padrão (vturb)
@@ -551,7 +551,7 @@ function prepEdit(){
     if(t === "img") editImg(tela + "#+img", OV[tela + "#+img"] || "");
     if(t === "provas") editProvas();
     if(t === "depos") editDepos();
-    if(t === "checkout") editText("cfg#checkout", OV["cfg#checkout"] || C.CHECKOUT_URL || "", "Cole o link do checkout (Wiapy). As UTMs são repassadas sozinhas.", true);
+    if(t === "checkout") editText("cfg#checkout", OV["cfg#checkout"] || C.CHECKOUT_URL || "", "Cole o link do checkout. As UTMs são repassadas sozinhas.", true);
     if(t === "timer") editText("oferta#timer", OV["oferta#timer"] || String(C.OFFER_TIMER_MINUTES), "Minutos do cronômetro da oferta.", true);
     if(t === "player") editText("vsl#player", OV["vsl#player"] || "", "Cole o código do player da vturb (ou um link .mp4). Deixe vazio para usar o vídeo demo do app.", false);
     if(t === "delay") editText("vsl#delay", OV["vsl#delay"] || String(C.VSL_BUTTON_DELAY_SECONDS), "Segundos até o botão aparecer abaixo do vídeo.", true);
