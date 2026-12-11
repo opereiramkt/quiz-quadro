@@ -417,6 +417,20 @@ var SCREENS = [
       ''; },
     after: function(){
       fbq("trackCustom", "ViewOffer");
+      if(!EDIT){
+        var pb = view.querySelector(".pbox"), fixed = false;
+        var ativa = function(){
+          if(fixed || !pb || !document.body.contains(pb)) return;
+          var r = pb.getBoundingClientRect();
+          if(r.top < window.innerHeight * 0.85){
+            fixed = true;
+            fixar('<button class="btn pulse" data-buyfix>QUERO MEU QUADRO PRO</button>');
+            var bf = document.querySelector("#fixed [data-buyfix]"); if(bf) bf.addEventListener("click", function(){ buy(); });
+            window.removeEventListener("scroll", ativa);
+          }
+        };
+        window.addEventListener("scroll", ativa, { passive: true }); setTimeout(ativa, 300);
+      }
       if(EDIT){
         view.querySelectorAll("[data-ep]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); editProvas(); }); });
         view.querySelectorAll("[data-ed]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); editDepos(); }); });
