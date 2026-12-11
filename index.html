@@ -132,6 +132,8 @@ body.hasfix #view{padding-bottom:120px}
 .crs .ph{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;max-height:320px;border:2px dashed #ffffff22;border-radius:16px;background:#0b1220;display:grid;place-items:center;font-size:34px;opacity:.6}
 .vsl-hint{margin:14px 0 0;font-weight:800;font-size:16px;color:var(--y)}
 .seguro{display:block;margin:12px auto 0;max-width:300px;width:100%;opacity:.95}
+.edbtns{display:grid;gap:8px}.edbtns button{min-height:50px;border-radius:12px;background:#22d3ee;color:#04141a;font-weight:800;font-size:15px}
+.pickbtn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#22d3ee;color:#04141a;font-weight:800;font-size:15px;cursor:pointer}
 .edhint{border:2px dashed #22d3ee88;border-radius:16px;padding:14px;color:var(--c);font-weight:700;font-size:14px;margin-top:12px}
 .ed-list{display:grid;gap:10px;max-height:56vh;overflow:auto}
 .ed-item{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;background:#070b14}
@@ -376,7 +378,8 @@ var SCREENS = [
       var prov = (provas.length ? '<div class="crs" id="crs" data-noedit>' + provas.map(function(u){ return '<img src="' + esc(u) + '" alt="" loading="lazy">'; }).join("") + '</div>' +
           (provas.length > 1 ? '<div class="dots" id="dots" data-noedit>' + provas.map(function(_, i){ return '<i' + (i ? "" : ' class="on"') + '></i>'; }).join("") + '</div><p class="hint" data-noedit>👉 Arraste para o lado para ver mais</p>' : "") : "") +
         depos.map(function(d){ return '<div class="tst" data-noedit>' + (d.foto ? '<img src="' + esc(d.foto) + '" alt="" loading="lazy">' : "") + '<div><b>' + esc(d.nome || "") + '</b>' + (d.ocup ? '<small>' + esc(d.ocup) + '</small>' : "") + '<div class="st">' + stars(d.estrelas) + '</div><p>' + esc(d.texto || "") + '</p></div></div>'; }).join("");
-      if(!provas.length) prov = '<div class="crs" id="crs" data-noedit><div class="ph">📷</div><div class="ph">📷</div><div class="ph">📷</div></div><div class="dots" id="dots" data-noedit><i class="on"></i><i></i><i></i></div>' + (EDIT ? '<div class="edhint" data-noedit>Espaço das provas. Use os botões “🖼️ Provas” e “💬 Depoimentos” no fim desta tela.</div>' : "") + prov;
+      if(!provas.length) prov = '<div class="crs" id="crs" data-noedit><div class="ph">📷</div><div class="ph">📷</div><div class="ph">📷</div></div><div class="dots" id="dots" data-noedit><i class="on"></i><i></i><i></i></div>' + prov;
+      if(EDIT) prov += '<div class="edhint edbtns" data-noedit><button type="button" data-ep>🖼️ Adicionar / trocar imagens do carrossel</button><button type="button" data-ed>💬 Adicionar / editar depoimentos</button></div>';
       return '' +
       '<div class="timer" data-noedit>⏰ Seu desconto de ' + esc(C.DISCOUNT) + ' expira em <b class="tm">15:00</b></div>' +
       '<div class="unlock" data-noedit>🎉 Parabéns! Por ter respondido, você desbloqueou<big>' + esc(C.DISCOUNT) + ' de desconto</big></div>' +
@@ -414,6 +417,11 @@ var SCREENS = [
       ''; },
     after: function(){
       fbq("trackCustom", "ViewOffer");
+      if(EDIT){
+        view.querySelectorAll("[data-ep]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); editProvas(); }); });
+        view.querySelectorAll("[data-ed]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); editDepos(); }); });
+        var cz = document.getElementById("crs"); if(cz){ cz.style.cursor = "pointer"; cz.addEventListener("click", function(){ editProvas(); }); }
+      }
       var end = Date.now() + (parseInt(OV["oferta#timer"] || C.OFFER_TIMER_MINUTES, 10) || 15) * 60000;
       try { var saved = +sessionStorage.getItem("qq_end"); if(saved > Date.now()) end = saved; else sessionStorage.setItem("qq_end", end); } catch(e){}
       var tms = view.querySelectorAll(".tm");
@@ -562,7 +570,7 @@ function upload(f, cb){
 }
 function editProvas(){
   var list = jsonOV("oferta#provas", []).slice();
-  var m = modal('<b>Provas — carrossel de imagens</b><small>Prints de conversas, fotos de quadros dos clientes… Elas passam sozinhas no carrossel da oferta.</small><div class="ed-list" id="pl"></div><input type="file" id="pf" accept="image/*" multiple><input id="pu" placeholder="…ou cole o link de uma imagem e toque em Adicionar"><div class="row"><button data-a="url">Adicionar link</button><button data-a="ok" class="pri">Salvar</button></div>');
+  var m = modal('<b>Provas — carrossel de imagens</b><small>Prints de conversas, fotos de quadros dos clientes… Elas passam sozinhas no carrossel da oferta.</small><div class="ed-list" id="pl"></div><label class="pickbtn">📷 Escolher imagens (pode várias)<input type="file" id="pf" accept="image/*" multiple style="display:none"></label><input id="pu" placeholder="…ou cole o link de uma imagem e toque em Adicionar"><div class="row"><button data-a="url">Adicionar link</button><button data-a="ok" class="pri">Salvar</button></div>');
   function draw(){ m.querySelector("#pl").innerHTML = list.length ? list.map(function(u, i){ return '<div class="ed-item"><div class="r"><img src="' + esc(u) + '"><span style="flex:1;font-size:13px;color:var(--muted)">Imagem ' + (i + 1) + '</span><button data-up="' + i + '">↑</button><button data-rm="' + i + '">Remover</button></div></div>'; }).join("") : '<small>Nenhuma imagem ainda.</small>'; }
   draw();
   m.querySelector("#pf").addEventListener("change", function(){ [].forEach.call(this.files, function(f){ upload(f, function(u){ list.push(u); draw(); }); }); this.value = ""; });
